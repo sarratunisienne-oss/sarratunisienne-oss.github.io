@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sarra Arfaoui — AI Governance & Trust & Safety</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --serif: 'EB Garamond', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --teal: #0F6E56;
+      --teal-light: #E1F5EE;
+      --ink: #1a1a18;
+      --muted: #5a5a55;
+      --border: #d8d6cd;
+      --bg: #faf9f6;
+      --bg-sidebar: #f4f2ed;
+      --link: #0F6E56;
+    }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      max-width: 940px;
+      margin: 3rem auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      padding: 2.5rem 1.75rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .sidebar-name {
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+      font-family: var(--serif);
+      letter-spacing: -0.01em;
+    }
+
+    .sidebar-title {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .avatar {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 3px;
+      background: var(--teal-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .avatar-placeholder {
+      font-family: var(--serif);
+      font-size: 48px;
+      color: var(--teal);
+      font-style: italic;
+    }
+
+    .sidebar-email {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      word-break: break-all;
+    }
+
+    .sidebar-location {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .sidebar-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .sidebar-links a {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .sidebar-links a:hover { text-decoration: underline; }
+
+    .sidebar-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    .sidebar-section-title {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+    }
+
+    .lang-name { font-family: var(--sans); font-size: 13px; color: var(--ink); }
+    .lang-level { font-family: var(--sans); font-size: 11px; color: var(--muted); }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .tag {
+      font-family: var(--sans);
+      font-size: 11px;
+      background: var(--teal-light);
+      color: var(--teal);
+      padding: 2px 8px;
+      border-radius: 2px;
+      line-height: 1.8;
+    }
+
+    /* Main */
+    .main { padding: 2.5rem 3rem; }
+
+    .bio {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--ink);
+      max-width: 560px;
+      margin-bottom: 2.25rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bio strong { font-weight: 600; }
+
+    .cv-section { margin-bottom: 2.25rem; }
+
+    .cv-section-title {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 1.25rem;
+    }
+
+    .cv-entry {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 0 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cv-entry:last-child { margin-bottom: 0; }
+
+    .cv-dates {
+      font-family: var(--sans);
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 2px;
+      line-height: 1.5;
+    }
+
+    .cv-role {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 1px;
+    }
+
+    .cv-org {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .cv-bullets { list-style: none; padding: 0; }
+
+    .cv-bullets li {
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.6;
+      color: #3a3a36;
+      padding-left: 1em;
+      position: relative;
+      margin-bottom: 3px;
+    }
+
+    .cv-bullets li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+
+    .cv-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group-title {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .skill-tag {
+      font-family: var(--sans);
+      font-size: 11px;
+      background: #f0eeea;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 2px;
+      line-height: 1.8;
+    }
+
+    footer {
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 660px) {
+      .page { grid-template-columns: 1fr; margin: 1rem; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .main { padding: 2rem 1.5rem; }
+      .cv-entry { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <aside class="sidebar">
+    <p class="sidebar-name">Sarra Arfaoui</p>
+    <p class="sidebar-title">AI Governance · Trust &amp; Safety<br>Policy &amp; Research</p>
+
+    <div class="avatar">
+      <!-- Replace with: <img src="photo.jpg" alt="Sarra" /> -->
+      <span class="avatar-placeholder">S</span>
+    </div>
+
+    <p class="sidebar-email">sarra.tunisienne@gmail.com</p>
+    <p class="sidebar-location">Berlin, Germany</p>
+
+    <div class="sidebar-links">
+      <a href="#">CV</a>
+      <a href="https://linkedin.com/in/your-profile" target="_blank">LinkedIn</a>
+    </div>
+
+    <hr class="sidebar-divider" />
+
+    <p class="sidebar-section-title">Languages</p>
+    <div>
+      <div class="lang-row"><span class="lang-name">Arabic</span><span class="lang-level">Native</span></div>
+      <div class="lang-row"><span class="lang-name">French</span><span class="lang-level">Native</span></div>
+      <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">C2</span></div>
+      <div class="lang-row"><span class="lang-name">German</span><span class="lang-level">B1–B2</span></div>
+    </div>
+
+    <hr class="sidebar-divider" />
+
+    <p class="sidebar-section-title">Interests</p>
+    <div class="tag-list">
+      <span class="tag">AI governance</span>
+      <span class="tag">platform accountability</span>
+      <span class="tag">deliberative democracy</span>
+      <span class="tag">content moderation</span>
+      <span class="tag">philosophy of technology</span>
+      <span class="tag">digital rights</span>
+      <span class="tag">reading</span>
+      <span class="tag">philosophy</span>
+      <span class="tag">art</span>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="bio">
+      Policy professional and researcher with four years in Trust &amp; Safety at Meta, covering <strong>AI governance, content moderation, AML, financial crime, and election integrity</strong>. Background in political philosophy and data science. Based in Berlin, focusing on research and policy at the intersection of AI governance, platform accountability, and democratic participation. Outside of work, I read widely, think philosophically, and find meaning in art.
+    </div>
+
+    <!-- Experience -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">Experience</h2>
+
+      <div class="cv-entry">
+        <span class="cv-dates">Jul 2021 –<br>Nov 2025</span>
+        <div>
+          <p class="cv-role">Risk Management Specialist, Trust &amp; Safety</p>
+          <p class="cv-org">Meta · Berlin</p>
+          <ul class="cv-bullets">
+            <li>Led policy and risk work across AI governance, financial crime, AML, and election integrity</li>
+            <li>Developed and refined content moderation frameworks operating at global scale</li>
+            <li>Collaborated cross-functionally with legal, policy, and engineering teams on emerging technology risk</li>
+            <li>Contributed to global Trust &amp; Safety strategy and enforcement operations</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="cv-divider" />
+
+    <!-- Education -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">Education</h2>
+
+      <div class="cv-entry">
+        <span class="cv-dates">2025 – 2026</span>
+        <div>
+          <p class="cv-role">Data Science &amp; AI Bootcamp</p>
+          <p class="cv-org">Spiced Academy · Berlin</p>
+          <ul class="cv-bullets">
+            <li>Capstone: HateDetect — fine-tuned DistilBERT hate speech detection pipeline, Test F1 0.761</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="cv-dates">Prior</span>
+        <div>
+          <p class="cv-role">MSc Digital Marketing &amp; Data Analytics</p>
+          <p class="cv-org">Tunisia</p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="cv-dates"></span>
+        <div>
+          <p class="cv-role">MA Political Philosophy</p>
+          <p class="cv-org">Tunisia</p>
+          <ul class="cv-bullets">
+            <li>Thesis on Habermas and the ethics of technological intervention</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="cv-dates"></span>
+        <div>
+          <p class="cv-role">BA French Literature &amp; Linguistics</p>
+          <p class="cv-org">Tunisia</p>
+        </div>
+      </div>
+
+      <div class="cv-entry">
+        <span class="cv-dates"></span>
+        <div>
+          <p class="cv-role">Leadership Studies Diploma</p>
+          <p class="cv-org">University of Delaware</p>
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="cv-divider" />
+
+    <!-- Skills -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">Skills</h2>
+      <div class="skills-grid">
+
+        <div>
+          <p class="skill-group-title">Policy &amp; Governance</p>
+          <div class="skill-tags">
+            <span class="skill-tag">EU AI Act</span>
+            <span class="skill-tag">DSA</span>
+            <span class="skill-tag">GDPR</span>
+            <span class="skill-tag">AML</span>
+            <span class="skill-tag">risk frameworks</span>
+            <span class="skill-tag">content moderation</span>
+            <span class="skill-tag">election integrity</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-title">Data &amp; Engineering</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">NLP</span>
+            <span class="skill-tag">scikit-learn</span>
+            <span class="skill-tag">HuggingFace</span>
+            <span class="skill-tag">topic modelling</span>
+            <span class="skill-tag">Jupyter</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="skill-group-title">Research</p>
+          <div class="skill-tags">
+            <span class="skill-tag">qualitative analysis</span>
+            <span class="skill-tag">policy writing</span>
+            <span class="skill-tag">multilingual research</span>
+            <span class="skill-tag">AR / FR / EN / DE</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>Berlin · Last updated May 2026</footer>
+
+  </main>
+</div>
+
+</body>
+</html>
